@@ -8,6 +8,7 @@ Refined Strategy:
      - Each worker uses PostgreSQL GIN trigram index and rapidfuzz.
 """
 
+import os
 import argparse
 import re
 import multiprocessing
@@ -20,7 +21,7 @@ def _cmp_norm(s):
     if not s: return ""
     return re.sub(r'\s+', ' ', _PUNCT.sub(' ', s)).strip()
 
-DB = dict(host="localhost", port=5434, dbname="who_owns_atl", user="woa", password="woa")
+DB = dict(host="localhost", port=5434, dbname="who_owns_atl", user="woa", password=os.environ["WOA_DB_PASSWORD"])
 
 # SQL setup statements
 SETUP_STMTS = [

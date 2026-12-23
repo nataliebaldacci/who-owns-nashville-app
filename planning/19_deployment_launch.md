@@ -134,7 +134,7 @@ for matched entities (a few thousand rows). Slim it first.
 # --- On DEV machine ---
 
 # Step 1: Create slim copy of sos.officers
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
 DROP TABLE IF EXISTS public.sos_officers_prod;
 CREATE TABLE public.sos_officers_prod AS
 SELECT o.* FROM sos.officers o
@@ -145,7 +145,7 @@ WHERE o.control_number IN (
 EOF
 
 # Step 2: Dump without sos.*, tiger, topology; include the slim table
-PGPASSWORD=woa pg_dump -Fc \
+PGPASSWORD="$WOA_DB_PASSWORD" pg_dump -Fc \
   --exclude-schema=sos --exclude-schema=tiger --exclude-schema=topology \
   -t public.sos_officers_prod \
   -h localhost -p 5434 -U woa who_owns_atl \
@@ -161,22 +161,22 @@ rsync -avz --progress who_owns_atl_prod.dump woa-1:~/
 docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d postgis
 sleep 10  # wait for postgres ready
 
-PGPASSWORD=woa pg_restore -h localhost -p 5434 -U woa -d who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" pg_restore -h localhost -p 5434 -U woa -d who_owns_atl \
   --no-owner --role=woa ~/who_owns_atl_prod.dump
 
 # Step 5: Move slim officers table into sos schema
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
 CREATE SCHEMA IF NOT EXISTS sos;
 ALTER TABLE public.sos_officers_prod SET SCHEMA sos;
 ALTER TABLE sos.sos_officers_prod RENAME TO officers;
 EOF
 
 # Step 6: Recreate materialized views (dropped by CASCADE — must create, not refresh)
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa -d who_owns_atl \
   -f /home/deploy/who-owns-atlanta/scripts/sql/04_create_materialized_views.sql
 
 # Step 7: Verify
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl -c "
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa -d who_owns_atl -c "
   SELECT 'leaderboard' AS view, count(*) FROM mv_leaderboard
   UNION ALL SELECT 'address_search', count(*) FROM mv_address_search
   UNION ALL SELECT 'cluster_stats',  count(*) FROM mv_cluster_stats;"

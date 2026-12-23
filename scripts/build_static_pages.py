@@ -26,7 +26,7 @@ from jinja2 import Environment, BaseLoader
 # Config
 # ---------------------------------------------------------------------------
 
-DB_URL = os.environ.get("DATABASE_URL", "postgresql://woa:woa@localhost:5434/who_owns_atl")
+DB_URL = os.environ.get("DATABASE_URL", f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl")
 BATCH_SIZE = 500
 HOME_TYPES_ORDER = ["Single-Family", "Multi-Family / Other", "Multi-Family / Condo", "Other"]
 

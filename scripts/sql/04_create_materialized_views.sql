@@ -138,7 +138,7 @@ CREATE INDEX idx_mv_parcel_permits
 -- uses DROP TABLE ... CASCADE on ownership_clusters which cascades to
 -- mv_cluster_stats (and mv_leaderboard). Re-run this file after the pipeline:
 --
---   PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl \
+--   PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa who_owns_atl \
 --     -f scripts/sql/04_create_materialized_views.sql
 -- ---------------------------------------------------------------------------
 

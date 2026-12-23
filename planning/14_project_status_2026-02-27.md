@@ -152,7 +152,7 @@ uv run scripts/09_enrich_owners_sos.py      # must run before 10 (adds SOS colum
 uv run scripts/10_sos_network_enrichment.py
 uv run scripts/10b_cluster_refinement.py
 uv run scripts/validate_pipeline.py         # gate — fix any failures before continuing
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa who_owns_atl \
   -f scripts/sql/04_create_materialized_views.sql
 uv run scripts/build_static_pages.py
 bash scripts/build_tiles.sh

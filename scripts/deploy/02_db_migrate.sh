@@ -16,7 +16,7 @@ REPO_PATH="$REMOTE_HOME/who-owns-atlanta"
 # ---------------------------------------------------------------------------
 echo "=== [DEV] Slimming sos.officers to matched entities only ==="
 
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
 DROP TABLE IF EXISTS public.sos_officers_prod;
 CREATE TABLE public.sos_officers_prod AS
 SELECT o.* FROM sos.officers o
@@ -28,7 +28,7 @@ EOF
 
 echo "=== [DEV] Dumping DB (public + gis + application; excluding sos/tiger/topology and pipeline-only tables) ==="
 
-PGPASSWORD=woa pg_dump -Fc \
+PGPASSWORD="$WOA_DB_PASSWORD" pg_dump -Fc \
   --exclude-schema=sos \
   --exclude-schema=tiger \
   --exclude-schema=tiger_data \
@@ -43,7 +43,7 @@ PGPASSWORD=woa pg_dump -Fc \
 echo "Dump size: $(du -sh "$DUMP_FILE" | cut -f1)"
 
 # Clean up slim table from dev
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa -d who_owns_atl \
   -c "DROP TABLE IF EXISTS public.sos_officers_prod;"
 
 # ---------------------------------------------------------------------------
@@ -65,13 +65,13 @@ echo "Waiting 10s for PostgreSQL to be ready..."
 sleep 10
 
 echo "=== [VPS] Restoring dump ==="
-ssh "$REMOTE" "PGPASSWORD=woa pg_restore \
+ssh "$REMOTE" "PGPASSWORD='$WOA_DB_PASSWORD' pg_restore \
   -h localhost -p 5434 -U woa -d who_owns_atl \
   --no-owner --role=woa \
   ~/$DUMP_FILE"
 
 echo "=== [VPS] Moving slim table into sos schema ==="
-ssh "$REMOTE" "PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
+ssh "$REMOTE" "PGPASSWORD='$WOA_DB_PASSWORD' psql -h localhost -p 5434 -U woa -d who_owns_atl <<'EOF'
 CREATE SCHEMA IF NOT EXISTS sos;
 ALTER TABLE public.sos_officers_prod SET SCHEMA sos;
 ALTER TABLE sos.sos_officers_prod RENAME TO officers;
@@ -81,14 +81,14 @@ EOF"
 # Step 4 — recreate materialized views (dropped by CASCADE in build scripts)
 # ---------------------------------------------------------------------------
 echo "=== [VPS] Recreating materialized views ==="
-ssh "$REMOTE" "PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl \
+ssh "$REMOTE" "PGPASSWORD='$WOA_DB_PASSWORD' psql -h localhost -p 5434 -U woa -d who_owns_atl \
   -f $REPO_PATH/scripts/sql/04_create_materialized_views.sql"
 
 # ---------------------------------------------------------------------------
 # Step 5 — verify
 # ---------------------------------------------------------------------------
 echo "=== [VPS] Verifying row counts ==="
-ssh "$REMOTE" "PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl -c \"
+ssh "$REMOTE" "PGPASSWORD='$WOA_DB_PASSWORD' psql -h localhost -p 5434 -U woa -d who_owns_atl -c \"
 SELECT 'leaderboard'    AS view, count(*) FROM mv_leaderboard
 UNION ALL
 SELECT 'address_search' AS view, count(*) FROM mv_address_search

@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from multiprocessing import Pool
 
-DB_URL = os.environ.get("DATABASE_URL", "postgresql://woa:woa@localhost:5434/who_owns_atl")
+DB_URL = os.environ.get("DATABASE_URL", f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl")
 OUTPUT_DIR = Path("web/frontend/img/owners")
 PORT = 8001
 

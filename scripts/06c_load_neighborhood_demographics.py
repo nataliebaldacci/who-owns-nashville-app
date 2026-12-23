@@ -11,7 +11,7 @@ import sys
 import time
 import os
 
-DB_URL = os.environ.get("DATABASE_URL", "postgresql://woa:woa@localhost:5434/who_owns_atl")
+DB_URL = os.environ.get("DATABASE_URL", f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl")
 
 def _load_sources():
     root = Path(__file__).resolve().parent.parent

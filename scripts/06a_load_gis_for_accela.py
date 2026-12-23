@@ -5,6 +5,7 @@ These are needed for the geometry-matching trigger on application.records.
 - Tax_Parcel: fallback match by parcel number (bridges Accela parcel IDs to county data)
 """
 
+import os
 import json
 import geopandas as gpd
 from pathlib import Path
@@ -12,7 +13,7 @@ from sqlalchemy import create_engine, text
 import sys
 import time
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 
 def _load_sources():
     root = Path(__file__).resolve().parent.parent

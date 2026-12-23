@@ -7,10 +7,11 @@ Example:
     uv run scripts/compare_releases.py who_owns_atl woa_v202603a1
 """
 
+import os
 import sys
 from sqlalchemy import create_engine, text
 
-DB_BASE = "postgresql://woa:woa@localhost:5434"
+DB_BASE = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434"
 
 GREEN = "\033[32m"
 AMBER = "\033[33m"

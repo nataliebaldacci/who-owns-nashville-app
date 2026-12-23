@@ -9,7 +9,7 @@ import psycopg2.extras
 import json
 import time
 
-DB_URL = os.environ.get("DATABASE_URL", "postgresql://woa:woa@localhost:5434/who_owns_atl")
+DB_URL = os.environ.get("DATABASE_URL", f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl")
 
 def setup_table(conn):
     with conn.cursor() as cur:

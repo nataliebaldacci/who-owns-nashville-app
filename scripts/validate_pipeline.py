@@ -10,15 +10,16 @@ Run after scripts 10b and before rebuilding materialized views:
 
     uv run scripts/10b_cluster_refinement.py
     uv run scripts/validate_pipeline.py   # <-- here
-    PGPASSWORD=woa psql ... -f scripts/sql/04_create_materialized_views.sql
+    PGPASSWORD=$WOA_DB_PASSWORD psql ... -f scripts/sql/04_create_materialized_views.sql
 
 Can also be run standalone against a live DB at any time.
 """
 
+import os
 import sys
 from sqlalchemy import create_engine, text
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 engine = create_engine(DB_URL)
 
 PASS = "\033[32mPASS\033[0m"

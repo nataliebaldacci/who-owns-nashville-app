@@ -12,9 +12,10 @@ Join strategy: normalize_biz_name(oe.owner_name_norm) = sm.owner_name_norm
 (catches ~1,600 more entities than direct equality due to period/spacing diffs).
 """
 
+import os
 from sqlalchemy import create_engine, text
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 engine = create_engine(DB_URL)
 
 ADD_COLUMNS_SQL = """

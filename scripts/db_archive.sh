@@ -10,7 +10,7 @@ DUMP_FILE="dumps/${VERSION}.dump"
 [[ ! -f "$DUMP_FILE" ]] && { echo "ERROR: $DUMP_FILE not found"; exit 1; }
 
 DBNAME="woa_$(echo "$VERSION" | tr '[:upper:]' '[:lower:]' | tr -d '.')"
-export PGPASSWORD="woa"
+export PGPASSWORD="$WOA_DB_PASSWORD"
 PG="-h localhost -p 5434 -U woa"
 
 DB_EXISTS=$(psql $PG -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname = '$DBNAME';")

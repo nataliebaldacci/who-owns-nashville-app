@@ -46,7 +46,7 @@ log "Step 11: City enrichment (Neighborhoods/NPUs/Zoning)..."
 { time uv run scripts/11_city_enrichment.py ; } >> "$LOG_FILE" 2>&1
 
 log "Step 13: Refreshing Materialized Views (Required for Demographics)..."
-{ time PGPASSWORD=woa psql -h localhost -p 5434 -U woa -d who_owns_atl -f scripts/sql/04_create_materialized_views.sql ; } >> "$LOG_FILE" 2>&1
+{ time PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa -d who_owns_atl -f scripts/sql/04_create_materialized_views.sql ; } >> "$LOG_FILE" 2>&1
 
 log "Step 12: Calculating portfolio demographics..."
 { time uv run scripts/12_portfolio_demographics.py ; } >> "$LOG_FILE" 2>&1

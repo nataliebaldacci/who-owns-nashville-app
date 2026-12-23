@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: who_owns_atl
       POSTGRES_USER: woa
-      POSTGRES_PASSWORD: woa
+      POSTGRES_PASSWORD: ${WOA_DB_PASSWORD:?set it in .env}
     ports:
       - "5434:5432"
     volumes:
@@ -16,7 +16,7 @@ services:
     build: ./web/api
     container_name: woa_api
     environment:
-      DATABASE_URL: postgresql://woa:woa@postgis:5432/who_owns_atl
+      DATABASE_URL: postgresql://woa:${WOA_DB_PASSWORD}@postgis:5432/who_owns_atl
       DEV_MODE: "1"
     ports:
       - "127.0.0.1:8080:8080"

@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, text
 import subprocess
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_nashville"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_nashville"
 
 
 def create_unified_view(engine, refresh_mviews=False):
@@ -79,7 +79,7 @@ def create_unified_view(engine, refresh_mviews=False):
                 "-f", "scripts/sql/04_create_materialized_views.sql",
             ]
             env = os.environ.copy()
-            env["PGPASSWORD"] = "woa"
+            env["PGPASSWORD"] = os.environ["WOA_DB_PASSWORD"]
             subprocess.run(cmd, env=env, check=True)
             print("  Materialized views refreshed.")
         except Exception as e:

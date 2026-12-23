@@ -15,7 +15,7 @@ import os
 import psycopg2
 from pathlib import Path
 
-DB = dict(host="localhost", port=5434, dbname="who_owns_atl", user="woa", password="woa")
+DB = dict(host="localhost", port=5434, dbname="who_owns_atl", user="woa", password=os.environ["WOA_DB_PASSWORD"])
 
 def _load_sources():
     root = Path(__file__).resolve().parent.parent

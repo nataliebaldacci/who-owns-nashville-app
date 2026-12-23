@@ -105,8 +105,7 @@ const _iconCache={};
 function houseIcon(color){if(!_iconCache[color])_iconCache[color]=L.divIcon({html:houseSVG(color),className:'homeMarker',iconSize:[12,12],iconAnchor:[6,9],popupAnchor:[0,-8]});return _iconCache[color];}
 // per-operator color overrides (win over the color baked into the data)
 const COLOR_OVERRIDE=[[/progress/i,'#d7263d'],[/american homes|\bamh\b/i,'#1f6fb2']];
-function opColor(brand,fallback){for(const o of COLOR_OVERRIDE){if(o[0].test(brand||''))return o[1];}return fallback;}
-const PATRIOT="5D050659143EB96630FB38B91DE12E40&SECRETKEY=A92169630C9BC3C00A1C0F9F140E6DAEC21C8E62DCFF9FC443FB1BE70DDF6AA4268527B9DDE2ECC2C7EE9BB5BF728C06F0DF4019BBECDEBD2A6DD0BBE28A419D8F929E1F3E8DF478E56619995BEFCA8E369276689D791197DC1284F14B3252DBFB2A19A2E451EEA832D6D96488DDC673EBA4B37BD741223B656A793D93209C0F";
+function opColor(brand,fallback){for(const o of COLOR_OVERRIDE){if(o[0].test(brand||''))return o[1];}return fallback;} 
 const esc=s=>String(s==null?'':s);
 function toolkit(o){ // {apn,parid,acct,lat,lon,address,brand,owner,cid,market_value}
   const apn=esc(o.apn).replace(/[^0-9A-Za-z]/g,''), acct=esc(o.acct), lat=esc(o.lat), lon=esc(o.lon), pid=esc(o.parid);
@@ -129,7 +128,7 @@ function toolkit(o){ // {apn,parid,acct,lat,lon,address,brand,owner,cid,market_v
   if(dd.length) h+='<div class="pp-d">'+dd.map(x=>'<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div>';
   h+='<div class="pp-l">'+[A("https://maps.nashville.gov/ParcelViewer/?parcelID="+apn,'Parcel Viewer'),
       A(card,'Property Card'),A("https://davidson-tn-citizen.comper.info/template.aspx?propertyID="+apn,'Comper'),
-      A("https://portal.patriotproperties.com/?APIKEY="+PATRIOT+"&LAT="+lat+"&LONG="+lon,'Aerial'),
+      A("https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=20&center="+lat+","+lon,'Aerial'),
       A("https://www.google.com/maps?q&layer=c&cbll="+lat+","+lon,'Street View')].join(' · ')+'</div>';
   h+='<div class="pp-l"><b>Permits:</b> '+[A("https://epermits.nashville.gov/#/search?searchCode=APN&page=1&searchText="+apn+"&searchType=permit",'ePermit'),
       A("https://documents.nashville.gov/Request/Form/PermitCodes?parcelnumber="+apn,'Docs'),

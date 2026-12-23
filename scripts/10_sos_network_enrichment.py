@@ -1,3 +1,4 @@
+import os
 import re
 import networkx as nx
 from sqlalchemy import create_engine, text
@@ -9,7 +10,7 @@ from utils_clustering import (
     is_builder, normalize_street, is_commercial_ra, ra_key
 )
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 engine = create_engine(DB_URL)
 
 # --- Tuning knobs ---

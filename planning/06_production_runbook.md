@@ -133,7 +133,7 @@ uv run scripts/validate_pipeline.py
 ### Step 5 — Recreate materialized views
 
 ```bash
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa who_owns_atl \
   -f scripts/sql/04_create_materialized_views.sql
 ```
 
@@ -223,7 +223,7 @@ uv run scripts/10_sos_network_enrichment.py
 uv run scripts/10b_cluster_refinement.py
 uv run scripts/validate_pipeline.py
 
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa who_owns_atl \
   -f scripts/sql/04_create_materialized_views.sql
 
 uv run scripts/build_static_pages.py
@@ -263,7 +263,7 @@ uv run scripts/06a_load_gis_for_accela.py
 uv run scripts/11_city_enrichment.py
 
 # Refresh address search view (reads city_neighborhood)
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa who_owns_atl \
   -c "REFRESH MATERIALIZED VIEW mv_address_search;"
 
 # Regenerate static pages (owner profiles show neighborhood/NPU/council)
@@ -297,7 +297,7 @@ uv run scripts/06_pull_accela_records.py --mode updated \
   --from-date 2026-02-01 --to-date 2026-02-28
 
 # Refresh the permit materialized view
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa who_owns_atl \
   -c "REFRESH MATERIALIZED VIEW mv_parcel_permits;"
 
 # Regenerate static pages (owner profiles show open/resolved permit counts)
@@ -341,7 +341,7 @@ xvfb-run uv run scripts/capture_maps_playwright.py --workers 4
 uv run scripts/validate_pipeline.py
 
 # Recreate materialized views
-PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl \
+PGPASSWORD="$WOA_DB_PASSWORD" psql -h localhost -p 5434 -U woa who_owns_atl \
   -f scripts/sql/04_create_materialized_views.sql
 
 # Rebuild outputs

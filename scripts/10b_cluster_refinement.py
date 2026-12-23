@@ -13,13 +13,14 @@ Pass B (Fission): Detects and severs false address bridges inside large
 Run AFTER 10_sos_network_enrichment.py, BEFORE materialized view rebuild.
 """
 
+import os
 import re
 from collections import defaultdict
 import networkx as nx
 from sqlalchemy import create_engine, text
 from utils_persistence import reassign_cluster_ids
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 engine = create_engine(DB_URL)
 
 # --- Tuning Parameters ---
@@ -734,5 +735,5 @@ if __name__ == "__main__":
 
     print("\n=== Done ===")
     print("Next step:")
-    print("  PGPASSWORD=woa psql -h localhost -p 5434 -U woa who_owns_atl "
+    print("  PGPASSWORD=$WOA_DB_PASSWORD psql -h localhost -p 5434 -U woa who_owns_atl "
           "-f scripts/sql/04_create_materialized_views.sql")

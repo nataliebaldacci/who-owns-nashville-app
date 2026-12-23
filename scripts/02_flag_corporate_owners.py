@@ -6,9 +6,10 @@ Two flags:
                      tracked in ownership network but not sent to SOS
 """
 
+import os
 from sqlalchemy import create_engine, text
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 engine = create_engine(DB_URL)
 
 # SOS-resolvable business entities

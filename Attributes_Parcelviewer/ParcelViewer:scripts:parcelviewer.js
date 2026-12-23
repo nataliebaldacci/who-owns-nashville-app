@@ -418,7 +418,7 @@ require([
           }
           else {
             window.open(
-              `https://portal.patriotproperties.com/?APIKEY=5D050659143EB96630FB38B91DE12E40&SECRETKEY=A92169630C9BC3C00A1C0F9F140E6DAEC21C8E62DCFF9FC443FB1BE70DDF6AA4268527B9DDE2ECC2C7EE9BB5BF728C06F0DF4019BBECDEBD2A6DD0BBE28A419D8F929E1F3E8DF478E56619995BEFCA8E369276689D791197DC1284F14B3252DBFB2A19A2E451EEA832D6D96488DDC673EBA4B37BD741223B656A793D93209C0F&LAT=${e.mapPoint.latitude.toFixed(5)}&LONG=${e.mapPoint.longitude.toFixed(5)}`
+              `https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=20&center=${e.mapPoint.latitude.toFixed(5)},${e.mapPoint.longitude.toFixed(5)}`
             );
           }
         });
@@ -698,7 +698,7 @@ require([
           if (event.action.id === "viewImagery") {
             const lat = view.popup.selectedFeature.geometry.centroid.latitude;
             const lon = view.popup.selectedFeature.geometry.centroid.longitude;
-            const url = `https://portal.patriotproperties.com/?APIKEY=5D050659143EB96630FB38B91DE12E40&SECRETKEY=A92169630C9BC3C00A1C0F9F140E6DAEC21C8E62DCFF9FC443FB1BE70DDF6AA4268527B9DDE2ECC2C7EE9BB5BF728C06F0DF4019BBECDEBD2A6DD0BBE28A419D8F929E1F3E8DF478E56619995BEFCA8E369276689D791197DC1284F14B3252DBFB2A19A2E451EEA832D6D96488DDC673EBA4B37BD741223B656A793D93209C0F&LAT=${lat}&LONG=${lon}`;
+            const url = `https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=20&center=${lat},${lon}`;
             if (tempWin) {
               tempWin.location.href = url;
             } else {

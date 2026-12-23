@@ -1,9 +1,10 @@
+import os
 import networkx as nx
 from sqlalchemy import create_engine, text
 import re
 import sys
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 engine = create_engine(DB_URL)
 
 def normalize_street(addr: str) -> str:

@@ -1,11 +1,12 @@
 
+import os
 import re
 import networkx as nx
 from sqlalchemy import create_engine, text
 import pandas as pd
 from networkx.algorithms.community import louvain_communities
 
-DB_URL = "postgresql://woa:woa@localhost:5434/who_owns_atl"
+DB_URL = f"postgresql://woa:{os.environ.get('WOA_DB_PASSWORD', '')}@localhost:5434/who_owns_atl"
 engine = create_engine(DB_URL)
 
 BASE_MAX_ADDR_ENTITIES = 10

@@ -187,7 +187,7 @@ fetch(`data/owners/${id}.json`).then(r=>r.json()).then(d=>{
      <h3>Registered agent(s)</h3>
      ${ra.map(p=>'<div class="chip">'+p+'</div>').join('')||'<span class="muted">—</span>'}
      <div style="margin-top:8px;">
-       <a class="lnk" href="${d.opencorporates}" target="_blank" rel="noopener">OpenCorporates ↗</a>
+       ${d.opencorporates?`<a class="lnk" href="${d.opencorporates}" target="_blank" rel="noopener">OpenCorporates ↗</a>`:""}
        <a class="lnk" href="https://tncab.tnsos.gov/portal/business-entity-search" target="_blank" rel="noopener">TN SOS ↗</a>
      </div>
    </div>
@@ -257,8 +257,7 @@ fetch(`data/owners/${id}.json`).then(r=>r.json()).then(d=>{
       L.polygon([outer,...holes],{pane:'mask',stroke:false,fillColor:'#e9edf1',fillOpacity:.85,interactive:false}).addTo(m);
     }).catch(()=>{});
 
-  // Full Nashville URL toolkit popup (house-style canonical, keyed by APN + lat/lon)
-  const PATRIOT="5D050659143EB96630FB38B91DE12E40&SECRETKEY=A92169630C9BC3C00A1C0F9F140E6DAEC21C8E62DCFF9FC443FB1BE70DDF6AA4268527B9DDE2ECC2C7EE9BB5BF728C06F0DF4019BBECDEBD2A6DD0BBE28A419D8F929E1F3E8DF478E56619995BEFCA8E369276689D791197DC1284F14B3252DBFB2A19A2E451EEA832D6D96488DDC673EBA4B37BD741223B656A793D93209C0F";
+  // Full Nashville URL toolkit popup (house-style canonical, keyed by APN + lat/lon) 
   const esc=s=>String(s==null?'':s);
   function popupHTML(p){
     const apn=esc(p.apn).replace(/[^0-9A-Za-z]/g,'');
@@ -267,7 +266,7 @@ fetch(`data/owners/${id}.json`).then(r=>r.json()).then(d=>{
     const pv="https://maps.nashville.gov/ParcelViewer/?parcelID="+apn;
     const comper="https://davidson-tn-citizen.comper.info/template.aspx?propertyID="+apn;
     const photo="https://image-cdn.spatialest.com/image/tn-davidson-images/med/Images/"+apn+"_1.jpg";
-    const aerialV="https://portal.patriotproperties.com/?APIKEY="+PATRIOT+"&LAT="+lat+"&LONG="+lon;
+    const aerialV="https://www.google.com/maps/@?api=1&map_action=map&basemap=satellite&zoom=20&center="+lat+","+lon;
     const street="https://www.google.com/maps?q&layer=c&cbll="+lat+","+lon;
     const card=acct?("https://portal.padctn.org/OFS/WP/Print/"+acct):("https://maps.nashville.gov/ParcelViewer/PrintRecord.html?pin="+apn);
     const eperm="https://epermits.nashville.gov/#/search?searchCode=APN&page=1&searchText="+apn+"&searchType=permit";

@@ -38,7 +38,7 @@ load_dotenv()
 DB_HOST = os.getenv("WOA_DB_HOST", "localhost")
 DB_PORT = os.getenv("WOA_DB_PORT", "5434")
 DB_USER = os.getenv("WOA_DB_USER", "woa")
-DB_PASS = os.getenv("WOA_DB_PASSWORD", "woa")
+DB_PASS = os.environ["WOA_DB_PASSWORD"]
 DB_NAME = os.getenv("WOA_DB_NAME", "who_owns_atl")
 
 # --- Accela client state ---

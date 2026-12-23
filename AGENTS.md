@@ -11,7 +11,7 @@
 # CREDENTIALS
 - The `@.env` contains all credentials - database, APIs
 - prefix PGPASSWORD= to all psql cli commands
-- DB: `postgresql://woa:woa@localhost:5434/who_owns_atl`  (Docker PostGIS, port 5434)
+- DB: `postgresql://woa:<WOA_DB_PASSWORD>@localhost:5434/who_owns_atl`  (Docker PostGIS, port 5434)
 
 # DATA SOURCES
 - `web/frontend/data/datasources.json` is the **single source of truth** for all input file paths and provenance.
