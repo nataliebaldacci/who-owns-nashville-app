@@ -15,3 +15,7 @@ __pycache__/
 .DS_Store
 # scraper session profile
 **/chrome_profile/
+
+# Backup copies, never published. Added 2026-12-23.
+*.bak
+*.bak_*
